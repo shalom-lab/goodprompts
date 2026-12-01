@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ImageCountFilter } from '../components/ImageCountFilter'
 import { KeywordFilter } from '../components/KeywordFilter'
-import { FollowFlipCard } from '../components/FollowFlipCard'
+import { FollowQrCard } from '../components/FollowQrCard'
 import { MonthFilter } from '../components/MonthFilter'
 import { PromptCard } from '../components/PromptCard'
 import { PromptDetailModal } from '../components/PromptDetailModal'
@@ -401,7 +401,7 @@ export function HomePage() {
             counts={monthCounts}
             total={monthTotal}
           />
-          <FollowFlipCard />
+          <FollowQrCard />
         </aside>
         <div className="home-main">
           {loading && prompts.length === 0 ? (

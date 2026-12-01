@@ -13,8 +13,10 @@ export function FollowQrCard() {
       <span className="follow-qr-frame">
         <img src={QR_SRC} alt="图美 AI 小红书二维码" />
       </span>
-      <span className="follow-qr-title">小红书</span>
-      <span className="follow-qr-sub">图美 AI</span>
+      <span className="follow-qr-text">
+        <span className="follow-qr-title">小红书</span>
+        <span className="follow-qr-sub">图美 AI</span>
+      </span>
     </a>
   )
 }

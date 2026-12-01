@@ -1148,6 +1148,12 @@ strong {
   object-fit: contain;
   pointer-events: none;
 }
+.follow-qr-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+}
 .follow-qr-title {
   margin-top: 0.15rem;
   font-size: 0.78rem;
@@ -1223,9 +1229,31 @@ strong {
     gap: 0.28rem;
   }
   .home-sidebar > .follow-qr {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 3;
-    margin-top: 0.35rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.65rem;
+    width: auto;
+    max-width: 100%;
+    margin: 0.4rem 0 0.1rem;
+    padding: 0.38rem 0.6rem 0.38rem 0.42rem;
+  }
+  .follow-qr-frame {
+    width: 4.4rem;
+    flex: 0 0 4.4rem;
+    padding: 0.18rem;
+  }
+  .follow-qr-text {
+    align-items: flex-start;
+  }
+  .follow-qr-title {
+    margin-top: 0;
+    font-size: 0.82rem;
+  }
+  .follow-qr-sub {
+    font-size: 0.7rem;
   }
 }
 

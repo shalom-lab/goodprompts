@@ -17,6 +17,7 @@ import {
 } from '../types/prompt'
 import { copyText } from '../utils/copy'
 import { downloadPromptCard } from '../utils/downloadPromptCard'
+import { formatPromptText } from '../utils/formatPromptText'
 
 const FILTERS_OPEN_KEY = 'goodprompts-home-filters-open'
 const DATA_URL = `${import.meta.env.BASE_URL}data/prompts.json`
@@ -92,9 +93,8 @@ export function HomePage() {
       if (ids.length === 0) return
       const want = new Set(ids)
       const texts = selected
-        .filter((p) => want.has(p.prompt_id))
-        .map((p) => p.content)
-        .filter(Boolean)
+        .filter((p) => want.has(p.prompt_id) && p.content)
+        .map((p) => formatPromptText(p.content, p.reply_keyword))
       if (texts.length === 0) return
       const ok = await copyText(texts.join('\n\n---\n\n'))
       pushToast(

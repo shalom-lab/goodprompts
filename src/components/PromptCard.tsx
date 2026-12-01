@@ -1,6 +1,7 @@
 import { useState, type MouseEvent } from 'react'
 import { promptImageCount, promptMonth, type PromptItem } from '../types/prompt'
 import { copyText } from '../utils/copy'
+import { formatPromptText } from '../utils/formatPromptText'
 import { countSignalBars } from '../utils/countTier'
 import { formatMonthLabel } from './MonthFilter'
 import { PromptCover } from './PromptCover'
@@ -30,7 +31,9 @@ export function PromptCard({
 
   const handleCopy = async (e: MouseEvent) => {
     e.stopPropagation()
-    const ok = await copyText(prompt.content)
+    const ok = await copyText(
+      formatPromptText(prompt.content, prompt.reply_keyword),
+    )
     if (ok) {
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1400)

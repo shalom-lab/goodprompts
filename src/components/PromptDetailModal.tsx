@@ -2,6 +2,7 @@ import { useEffect, useState, type MouseEvent } from 'react'
 import { usePromptImages } from '../hooks/usePromptImages'
 import type { PromptItem } from '../types/prompt'
 import { copyText } from '../utils/copy'
+import { formatPromptText } from '../utils/formatPromptText'
 import {
   copyPromptCardImage,
   downloadPromptCard,
@@ -91,6 +92,7 @@ export function PromptDetailModal({ prompt, onClose }: Props) {
 
   const title = prompt.wechat_title || prompt.reply_keyword || '(无标题)'
   const replyKeyword = prompt.reply_keyword?.trim() || ''
+  const promptText = formatPromptText(prompt.content, replyKeyword)
   const currentUrl = urls[index] ?? null
 
   useEffect(() => {
@@ -129,7 +131,7 @@ export function PromptDetailModal({ prompt, onClose }: Props) {
   }
 
   const handleCopy = async () => {
-    const ok = await copyText(prompt.content)
+    const ok = await copyText(promptText)
     if (ok) {
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1600)
@@ -332,7 +334,7 @@ export function PromptDetailModal({ prompt, onClose }: Props) {
             </div>
 
             <div className="detail-prompt-wrap">
-              <pre className="detail-prompt">{prompt.content}</pre>
+              <pre className="detail-prompt">{promptText}</pre>
             </div>
           </div>
         </div>

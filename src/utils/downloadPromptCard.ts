@@ -55,7 +55,7 @@ const BODY_FONT = `400 ${BODY_SIZE}px ${FONT_STACK}`
 
 const CTA_BEFORE = '更多提示词，请关注'
 const CTA_BRAND = '图美AI'
-const CTA_AFTER = '公众号自动获取'
+const CTA_AFTER = '小红书号获取'
 
 export type PaletteName = 'purple' | 'teal' | 'coral' | 'blue' | 'amber'
 

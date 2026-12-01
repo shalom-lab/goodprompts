@@ -27,7 +27,12 @@ Vite `base` 为 `/goodprompts/`，对应 GitHub Pages 项目站点路径。
 
 ## 同步精选数据
 
-`.github/workflows/sync-curated.yml` 每天（也可在 Actions 里手动运行）同步已精选的提示词和对应效果图，写入 `public/data/prompts.json` 与 `public/images/`，有变更时提交到 `main`。
+`.github/workflows/sync-curated.yml` 同步已精选的提示词和对应效果图，写入 `public/data/prompts.json` 与 `public/images/`，有变更时提交到 `main`。触发方式：
+
+- **即时**：上游私有仓库 `shalom-lab/InfoFlow` 在 `master` 上推送 `data/prompt_featured.json`（精选/取消精选）或 `data/data_all_prompts.json`（已精选条目内容变更）时，由其 `.github/workflows/dispatch-goodprompts-sync.yml` 发送 `repository_dispatch`（`event_type: sync-curated`）
+- **兜底**：每天 00:00（北京时间，cron `0 16 * * *`），也可在 Actions 里手动运行
+
+连续触发会共用并发组 `sync-curated` 并取消进行中的旧任务，保证以最新一次同步为准。
 
 请在本仓库 **Settings → Secrets and variables → Actions** 中添加：
 
@@ -35,7 +40,9 @@ Vite `base` 为 `/goodprompts/`，对应 GitHub Pages 项目站点路径。
 | --- | --- |
 | `INFOFLOW_GITHUB_TOKEN` | 可读取私有 `shalom-lab/InfoFlow` 仓库的 GitHub PAT（Contents: Read） |
 
-不要把 token 写进代码、`.env` 或提交记录。未配置该 secret 时，同步工作流会直接失败并提示补充。
+即时触发还需在 **InfoFlow** 仓库配置 `GOODPROMPTS_DISPATCH_TOKEN`（Fine-grained PAT，仅授权 `shalom-lab/goodprompts`，**Contents: Read and write**；或 classic PAT 的 `public_repo` / `repo`）。未配置该 secret 时，精选仍会写入 InfoFlow，但不会立刻触发本仓库同步，日更兜底仍会跑。
+
+不要把 token 写进代码、`.env` 或提交记录。未配置 `INFOFLOW_GITHUB_TOKEN` 时，同步工作流会直接失败并提示补充。
 
 本地若已有源仓库副本，也可手动同步并审计（不会把源仓库写入本仓库）：
 

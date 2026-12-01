@@ -2,12 +2,18 @@ name: Sync curated prompts
 
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: [sync-curated]
   schedule:
     # 00:00 Asia/Shanghai (UTC+8)
     - cron: '0 16 * * *'
 
 permissions:
   contents: write
+
+concurrency:
+  group: sync-curated
+  cancel-in-progress: true
 
 jobs:
   sync:

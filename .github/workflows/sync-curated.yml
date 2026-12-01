@@ -49,9 +49,11 @@ jobs:
             data/prompt_featured.json \
             data/data_all_prompts.json \
             infoflow-data/Images/Prompt
-          # Authenticate via header only; never put the token in a remote URL.
+          # GitHub git HTTP expects Basic x-access-token, not a Bearer header.
+          # Never put the token in a remote URL, and never print AUTH_BASIC.
+          AUTH_BASIC="$(printf 'x-access-token:%s' "${INFOFLOW_GITHUB_TOKEN}" | openssl base64 -A)"
           git -C "$src" \
-            -c http.extraheader="AUTHORIZATION: bearer ${INFOFLOW_GITHUB_TOKEN}" \
+            -c http.extraheader="AUTHORIZATION: basic ${AUTH_BASIC}" \
             fetch --depth 1 --quiet origin master
           git -C "$src" checkout --quiet FETCH_HEAD
           echo "INFOFLOW_SOURCE=${src}" >> "$GITHUB_ENV"

@@ -1104,6 +1104,94 @@ strong {
   font-weight: 400;
 }
 
+
+/* Small Xiaohongshu follow card under 年月: click to flip, hover to enlarge */
+.follow-flip {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  padding: 0.45rem 0.15rem 0.35rem;
+  margin-top: auto;
+}
+.follow-flip-scene {
+  appearance: none;
+  display: block;
+  width: 6.6rem;
+  max-width: 100%;
+  aspect-ratio: 987 / 1347;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 800px;
+  border-radius: 8px;
+}
+.follow-flip-scene:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+.follow-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s var(--ease);
+}
+.follow-flip-scene.is-flipped .follow-flip-inner {
+  transform: rotateY(180deg);
+}
+.follow-flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  background: #fff;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+}
+.follow-flip-back {
+  transform: rotateY(180deg);
+}
+.follow-flip-caption {
+  margin: 0;
+  padding-left: 0.12rem;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: var(--text-faint);
+  font-weight: 500;
+}
+.follow-flip-preview {
+  position: fixed;
+  z-index: 80;
+  width: 240px;
+  aspect-ratio: 987 / 1347;
+  pointer-events: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  box-shadow:
+    0 10px 28px color-mix(in srgb, #1a1523 16%, transparent),
+    0 1px 4px color-mix(in srgb, #1a1523 8%, transparent);
+}
+.follow-flip-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (hover: none) {
+  .follow-flip-preview {
+    display: none;
+  }
+}
+
 @media (max-width: 720px) {
   .home-body {
     grid-template-columns: 1fr;
@@ -1163,6 +1251,12 @@ strong {
     text-align: left;
     padding: 0.16rem 0.75rem;
     gap: 0.28rem;
+  }
+  .home-sidebar > .follow-flip {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 0;
+    padding-top: 0.45rem;
   }
 }
 
